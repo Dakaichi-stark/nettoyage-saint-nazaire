@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dakaichi-stark.github.io/nettoyage-saint-nazaire/sitemap.xml
+Sitemap: https://servicepro-saintnazaire.com/sitemap.xml
