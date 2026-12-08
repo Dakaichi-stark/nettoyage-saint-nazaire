@@ -91,29 +91,29 @@
       fields[results.indexOf(false)].focus();
       return;
     }
-    const keyInput = form.querySelector('[name="access_key"]');
-    if (!keyInput || keyInput.value.includes('VOTRE_CLE')) {
-      status.classList.add('ko');
-      status.textContent = 'Formulaire non configuré : appelez-nous au 06 68 86 91 91.';
-      return;
-    }
     const btn = form.querySelector('button[type="submit"]');
     btn.disabled = true;
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
+      const payload = Object.fromEntries(new FormData(form).entries());
+      delete payload.consent;
+      const res = await fetch('https://formsubmit.co/ajax/serviceprosaintnazaire@gmail.com', {
         method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: new FormData(form)
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload)
       });
-      const data = await res.json();
-      if (data.success) {
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && (data.success === true || data.success === 'true')) {
         status.classList.add('ok');
-        status.textContent = 'Merci ! Votre demande est envoyée, nous vous répondons sous 24h.';
+        status.textContent = 'Votre demande de devis a bien été envoyée. Nous vous recontactons sous 24h.';
         form.reset();
-      } else { throw new Error(data.message); }
+        fields.forEach(el => { el.removeAttribute('aria-invalid'); const f = el.closest('.field, .consent-field'); if (f) f.classList.remove('invalid'); });
+      } else {
+        status.classList.add('ko');
+        status.textContent = data.message || 'L\'envoi a échoué. Réessayez ou appelez-nous au 06 68 86 91 91.';
+      }
     } catch (err) {
       status.classList.add('ko');
-      status.textContent = 'Une erreur est survenue. Appelez-nous au 06 68 86 91 91.';
+      status.textContent = 'Problème de connexion. Appelez-nous au 06 68 86 91 91.';
     } finally { btn.disabled = false; }
   });
 })();

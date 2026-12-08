@@ -194,13 +194,11 @@
           </ul>
         </div>
 
-        <form class="form reveal" id="devis-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
-          <!-- WEB3FORMS : créez une clé gratuite sur https://web3forms.com (avec serviceprosaintnazaire@gmail.com)
-               puis remplacez VOTRE_CLE_WEB3FORMS ci-dessous par la clé reçue par email. -->
-          <input type="hidden" name="access_key" value="VOTRE_CLE_WEB3FORMS">
-          <input type="hidden" name="subject" value="Nouvelle demande de devis - Service Pro Saint-Nazaire">
-          <input type="hidden" name="from_name" value="Site Service Pro Saint-Nazaire">
-          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <form class="form reveal" id="devis-form" action="https://formsubmit.co/serviceprosaintnazaire@gmail.com" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="Nouvelle demande de devis - Service Pro Saint-Nazaire">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <h3>Demander un devis gratuit</h3>
           <div class="field">
             <label for="name">Nom *</label>
